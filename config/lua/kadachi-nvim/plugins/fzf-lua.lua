@@ -24,8 +24,15 @@ return {
           previewer = "none",
         })
       end)
+      vim.keymap.set({ "n" }, "<leader>dw", function()
+        fzf_lua.diagnostics_workspace({
+          multiline = 1,
+          previewer = "none",
+        })
+      end)
       vim.keymap.set({ "n" }, "<leader>ff", fzf_lua.files)
       vim.keymap.set({ "n" }, "<leader>fg", fzf_lua.live_grep)
+      vim.keymap.set({ "n" }, "<leader>sy", fzf_lua.lsp_document_symbols)
     end,
   },
 }
