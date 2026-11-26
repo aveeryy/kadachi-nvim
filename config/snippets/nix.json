@@ -1,0 +1,34 @@
+{
+  "HTTP service": {
+    "prefix": "http",
+    "description": "HTTP service definition",
+    "body": [
+      "{ kadachi-lib, lib, ... }:",
+      "let",
+      "  inherit (lib)",
+      "    mkOption",
+      "    singleton",
+      "    ;",
+      "",
+      "  inherit (kadachi-lib.http)",
+      "    mkHttpServiceOptions",
+      "    mkNginxConfiguration",
+      "    ;",
+      "in",
+      "{",
+      "  den.schema.host = mkHttpServiceOptions {",
+      "    name = \"${TM_FILENAME_BASE}\";",
+      "    options = { ... }: {};",
+      "  };",
+      "  ",
+      "  adachi.services._.${TM_FILENAME_BASE} = { host }: {",
+      "    nixos = { ... }: {",
+      "      services = {",
+      "        nginx = mkNginxConfiguration host host.services.${TM_FILENAME_BASE} {};",
+      "      };",
+      "    };",
+      "  };",
+      "}"
+    ]
+  }
+}

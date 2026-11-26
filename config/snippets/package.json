@@ -3,6 +3,10 @@
     "contributes": {
         "snippets": [
             {
+                "language": "nix",
+                "path": "./nix.json"
+            },
+            {
                 "language": "typescript",
                 "path": "./work/typescript.json"
             }
