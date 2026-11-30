@@ -136,7 +136,8 @@ return {
       if not isInsideWorkspace then
         if vim.env.PWD:match(vim.env.HOME .. "/Trabajo") or utils.get_system_name() == "mizuki" then
           obsidian.Workspace.set("Trabajo")
-        else
+        ---@diagnostic disable-next-line: undefined-global
+        elseif Obsidian.workspace.name ~= "Personal" then
           obsidian.Workspace.set("Personal")
         end
       end
